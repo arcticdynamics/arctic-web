@@ -1,12 +1,16 @@
 // Neon Postgres baglantisi. DATABASE_URL, Vercel'de Neon entegrasyonu eklenince otomatik gelir.
+// APP_DATABASE_URL tanimliysa o kullanilir: yalnizca SELECT/INSERT/UPDATE/DELETE yetkili ayri bir
+// Neon rolu. Bu rol tablo olusturamaz; tablolar sahip rolle bir kez kurulmus olmalidir.
 import { neon } from '@neondatabase/serverless';
+
+const restricted = () => Boolean(process.env.APP_DATABASE_URL);
 
 let sql;
 let ready;
 
 export function getSql() {
   if (!sql) {
-    const url = process.env.DATABASE_URL;
+    const url = process.env.APP_DATABASE_URL || process.env.DATABASE_URL;
     if (!url) throw new Error('DATABASE_URL tanimli degil');
     sql = neon(url);
   }
@@ -15,6 +19,8 @@ export function getSql() {
 
 // Tablolar ilk istekte otomatik olusur: elle SQL calistirmaya gerek yok.
 export async function ensureSchema() {
+  // Kisitli rolde CREATE/ALTER yetkisi yok: sema zaten kurulu kabul edilir.
+  if (restricted()) return;
   if (!ready) {
     const q = getSql();
     ready = (async () => {
