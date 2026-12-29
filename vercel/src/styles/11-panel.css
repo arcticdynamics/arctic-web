@@ -1,0 +1,40 @@
+/* Keep the technical/team panel separate, with a clear slide-in and matching star close. */
+.panelShade.open{animation:panelShadeIn .24s ease both}
+.panelShade .sidePanel{animation:panelSlideIn .42s cubic-bezier(.18,.8,.2,1) both}
+@keyframes panelShadeIn{from{opacity:0}to{opacity:1}}
+@keyframes panelSlideIn{from{transform:translateY(28px) scale(.965);opacity:.35}to{transform:translateY(0) scale(1);opacity:1}}
+/* Center the separate info pages and let a subtle star field bloom behind them. */
+.panelShade.open{align-items:center;justify-content:center;padding:clamp(12px,3vw,42px);overflow:hidden}
+.panelShade:before{content:"";position:absolute;inset:-8%;pointer-events:none;opacity:0;background:radial-gradient(circle at 18% 24%,rgba(143,227,245,.85) 0 1px,transparent 2px),radial-gradient(circle at 72% 17%,rgba(100,207,232,.7) 0 1px,transparent 2px),radial-gradient(circle at 83% 67%,rgba(202,246,255,.65) 0 1px,transparent 2px),radial-gradient(circle at 31% 78%,rgba(97,199,222,.8) 0 1px,transparent 2px),radial-gradient(circle at 54% 42%,rgba(149,225,255,.65) 0 1.5px,transparent 2.5px),radial-gradient(ellipse at 50% 48%,rgba(27,111,162,.15),transparent 56%);background-size:100% 100%;animation:panelStarsIn .8s ease .08s both,panelStarsDrift 16s ease-in-out .9s infinite alternate}
+.panelShade:after{content:"";position:absolute;left:19%;top:20%;width:24px;height:24px;pointer-events:none;opacity:0;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);background:linear-gradient(135deg,#ddfcff,#51c9dc);filter:drop-shadow(0 0 14px rgba(94,228,240,.8));animation:panelStarBloom .65s ease .22s both,panelStarPulse 3.6s ease-in-out 1s infinite}
+.panelShade.open .sidePanel{position:relative;z-index:1;box-sizing:border-box;width:min(920px,100%);height:auto;max-height:calc(100dvh - 2 * clamp(12px,3vw,42px));overflow:auto;overscroll-behavior:contain;border:1px solid rgba(123,189,240,.23);border-radius:26px;background:radial-gradient(ellipse at 86% 8%,rgba(37,108,160,.16),transparent 45%),linear-gradient(160deg,rgba(16,27,48,.98),rgba(8,13,24,.98));box-shadow:0 28px 100px rgba(0,0,0,.48),0 0 80px rgba(54,148,188,.08);padding:clamp(28px,5vw,58px) clamp(24px,6vw,72px)}
+.panelTop{margin-bottom:42px}
+@keyframes panelStarsIn{from{opacity:0}to{opacity:.82}}
+@keyframes panelStarsDrift{from{transform:translate3d(-1%,0,0)}to{transform:translate3d(1%,1.5%,0)}}
+@keyframes panelStarBloom{from{opacity:0;transform:scale(.25) rotate(-45deg)}to{opacity:.9;transform:scale(1) rotate(0)}}
+@keyframes panelStarPulse{0%,100%{filter:drop-shadow(0 0 8px rgba(94,228,240,.45));transform:scale(1)}50%{filter:drop-shadow(0 0 18px rgba(94,228,240,.85));transform:scale(1.12)}}
+@media(max-width:620px){.panelShade.open{padding:12px}.panelShade.open .sidePanel{width:100%;max-height:calc(100dvh - 24px);padding:22px 22px;border-radius:20px}.panelTop{margin-bottom:22px}}
+/* Compact team overview: all four profiles remain visible without scrolling. */
+.teamPage h2{font-size:clamp(34px,4vw,48px);margin:12px 0 10px;line-height:1.04}
+.teamPage .panelLead{max-width:760px;margin:0;font-size:13px;line-height:1.55}
+.teamPage .teamGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.teamPage .member{min-height:86px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:15px 17px;border-radius:15px}
+.teamPage .member strong{font-size:14px;margin-bottom:5px}
+.teamPage .member span{font-size:12px;line-height:1.45}
+@media(max-width:620px){.teamPage h2{font-size:clamp(30px,8vw,38px)}.teamPage .teamGrid{gap:9px;margin-top:18px}.teamPage .member{min-height:92px;padding:11px 12px}.teamPage .member strong{font-size:12px}.teamPage .member span{font-size:10px}}
+.panelShade:after{display:none!important}
+.panelShade:before{display:none!important}
+.panelShade.open .sidePanel{isolation:isolate;overflow:auto;scrollbar-width:none}.panelShade.open .sidePanel::-webkit-scrollbar{display:none}
+.panelParticleLayer{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.62;background:radial-gradient(ellipse at 50% 48%,rgba(31,113,164,.055),transparent 58%);mask-image:radial-gradient(ellipse 78% 74% at 50% 48%,rgba(0,0,0,.48) 0%,rgba(0,0,0,.72) 60%,black 100%)}
+.panelParticle{position:absolute;width:var(--size);height:var(--size);opacity:var(--alpha);transform:translate(-50%,-50%) rotate(var(--angle));animation:arcticStarDrift var(--duration) ease-in-out var(--delay) infinite,arcticStarTwinkle calc(var(--duration)*.72) ease-in-out var(--delay) infinite}
+.panelParticle svg{display:block;width:100%;height:100%;overflow:visible}
+.panelParticle path{fill:none;stroke:rgba(143,228,245,.95);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@keyframes arcticStarDrift{0%,100%{translate:0 0}50%{translate:var(--drift) -4px}}
+@keyframes arcticStarTwinkle{0%,100%{opacity:.55}50%{opacity:var(--alpha)}}
+.panelTop,#panelBody{position:relative;z-index:2}
+@keyframes galaxyFlow{from{transform:translate3d(-.45%,0,0) scale(1);opacity:.64}to{transform:translate3d(.45%,-.5%,0) scale(1.018);opacity:.9}}
+.close{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:transparent;color:#b8e7f4;cursor:pointer;transition:transform .28s,color .28s,filter .28s}
+.close .closeStar{display:block;width:36px;height:36px;overflow:visible;transition:inherit}
+.close .closeStar path{fill:none;stroke:currentColor;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.close:hover{color:#90fff4;transform:rotate(12deg) scale(1.14);filter:drop-shadow(0 0 12px rgba(86,220,231,.7))}
+

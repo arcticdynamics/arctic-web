@@ -1,0 +1,107 @@
+/* Remove the boxed handoff and blend the hero into the shared page canvas. */
+#hero{background-color:#070b17;background-image:linear-gradient(180deg,transparent 48%,rgba(7,11,23,.58) 78%,#070b17 100%),radial-gradient(ellipse at 77% 45%,rgba(24,85,150,.2),transparent 43%),radial-gradient(ellipse at 25% 8%,rgba(24,72,146,.12),transparent 42%)}
+#control.controlSection{margin-top:0!important;background:radial-gradient(ellipse at 50% 46%,rgba(18,81,127,.16),transparent 66%)!important;background-color:transparent!important}
+#control.controlSection:after{content:none!important}
+#control .trustCluster{border:0!important;background:transparent!important;box-shadow:none!important}
+#control .clusterField:after{content:none!important;display:none!important}
+
+/* Fade the trust field into the page canvas without a rectangular overlay. */
+#control .clusterField{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 100%)}
+#control .clusterField:before{content:none!important;display:none!important}
+
+/* Blend the hero into the trust section without a clipped horizontal edge. */
+#hero.hero{
+  background:
+    linear-gradient(180deg,rgba(7,11,23,0) 66%,#070b17 100%),
+    radial-gradient(ellipse at 77% 45%,rgba(24,85,150,.2),transparent 43%),
+    radial-gradient(ellipse at 25% 8%,rgba(24,72,146,.12),transparent 42%);
+  -webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 82%,transparent 100%);
+}
+#hero::before{
+  -webkit-mask-image:linear-gradient(180deg,#000 52%,transparent 85%);
+  mask-image:linear-gradient(180deg,#000 52%,transparent 85%);
+}
+#iceCanvas,.heroLinework{
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 70%,transparent 100%);
+}
+#control.controlSection{isolation:isolate}
+#control.controlSection:after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0 0 auto;
+  height:clamp(180px,26vh,280px);
+  pointer-events:none;
+  background:linear-gradient(180deg,#070b17 0%,rgba(7,11,23,.72) 38%,transparent 100%);
+}
+#control.controlSection>.wrap{position:relative;z-index:1}
+
+/* Make the technical details control easier to target and clearly interactive. */
+#control .controlTechLink{
+  position:relative;
+  z-index:4;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 16px;
+  border:1px solid rgba(119,228,234,.24);
+  border-radius:999px;
+  background:rgba(10,23,39,.42);
+  color:#c1d2e4;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.2;
+  box-shadow:0 0 0 rgba(55,205,221,0);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;
+}
+#control .controlTechLink:hover{
+  transform:translateY(-2px);
+  border-color:rgba(119,228,234,.82);
+  background:linear-gradient(110deg,rgba(45,153,189,.3),rgba(37,194,181,.2));
+  color:#edffff;
+  box-shadow:0 0 18px rgba(73,205,218,.25);
+}
+#control .controlTechLink span{
+  display:inline-block;
+  margin:0;
+  color:#78e5eb;
+  transition:transform .2s ease,color .2s ease;
+}
+#control .controlTechLink:hover span{transform:translate(2px,-2px);color:#a4ffff}
+#control .controlTechLink:focus-visible{outline:2px solid rgba(119,228,234,.9);outline-offset:3px}
+#control .controlTechLink:active{transform:translateY(0)}
+
+/* Remove the rules framing the trust notes; keep the section handoff open. */
+#control .controlNotes{border-top:0;border-bottom:0}
+
+/* Let the platform section emerge gradually from the trust section. */
+#platform.platform{
+  background:linear-gradient(180deg,rgba(7,11,23,0) 0%,rgba(8,14,27,.16) 12%,rgba(8,14,27,.44) 27%,rgba(10,17,32,.86) 42%,#0a1120 52%,#080d19 100%);
+}
+
+/* Match the outgoing trust-section canvas to the incoming platform canvas. */
+#control.controlSection{
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(18,81,127,.16),transparent 66%),
+    linear-gradient(180deg,#070b17 0%,#070b17 72%,#080e1c 92%,#080e1c 100%) !important;
+  background-color:transparent !important;
+}
+#platform.platform{
+  background:linear-gradient(180deg,#080e1c 0%,#080e1c 12%,#0a1120 46%,#0a1120 52%,#080d19 100%);
+}
+
+/* Fade in the platform's layered background before its content begins. */
+#platform.platform{
+  -webkit-mask-image:linear-gradient(180deg,transparent 0px,#000 120px);
+  mask-image:linear-gradient(180deg,transparent 0px,#000 120px);
+}
+@media(max-width:760px){
+  #platform.platform{
+    -webkit-mask-image:linear-gradient(180deg,transparent 0px,#000 96px);
+    mask-image:linear-gradient(180deg,transparent 0px,#000 96px);
+  }
+}

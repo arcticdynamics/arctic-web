@@ -1,0 +1,1 @@
+document.querySelectorAll('.mobileNav a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('mobileNav').classList.remove('open');document.getElementById('mobileToggle').setAttribute('aria-expanded','false');document.getElementById('mobileToggle').textContent='☰'}));

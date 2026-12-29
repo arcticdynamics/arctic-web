@@ -1,0 +1,32 @@
+#control .clusterSvg,#control .trustSloganSvg{transform:none!important}
+#control .trustCluster{width:100%;max-width:none}
+#control .clusterField{width:100%}
+#control .constellationFact{width:min(360px,27vw);padding:10px 14px;gap:7px}
+#control .factLocal{left:2.5%;top:19%}
+#control .factBoundary{right:2.5%;top:19%}
+#control .factMeta{font-size:10px;letter-spacing:.13em}
+#control .constellationFact strong{font-size:17px;line-height:1.4}
+#control .factApproval{bottom:8%}
+#control .trustSlogan{font-size:28px;letter-spacing:-1.4px}
+#control .trustSloganRight{font-size:28px}
+@media(max-width:760px){#control .clusterSvg,#control .trustSloganSvg{transform:none!important}#control .constellationFact{width:43%;padding:8px 5px}#control .factLocal{left:2%;top:13%}#control .factBoundary{right:2%;top:43%}#control .constellationFact strong{font-size:14px}#control .factMeta{font-size:9px}#control .trustSlogan{display:none}}
+#control .controlNotes{width:min(1100px,92vw);gap:38px}
+#control .controlNote strong{font-size:14px}
+@media(max-width:760px){#control .controlNotes{width:92vw;gap:14px}}
+
+/* Use the full viewport for the trust field and keep copy outside the arc. */
+#control .clusterField{position:relative;width:100vw;margin-left:calc((100% - 100vw)/2);background-image:radial-gradient(circle,rgba(112,213,237,.28) .75px,transparent 1.15px),radial-gradient(circle,rgba(112,213,237,.16) .65px,transparent 1px);background-size:43px 47px,71px 67px;background-position:8px 12px,29px 34px}
+#control .clusterField:after{background:linear-gradient(180deg,#0a1020 0%,rgba(10,16,32,.48) 8%,transparent 22%,transparent 78%,rgba(10,16,32,.48) 92%,#0a1020 100%),radial-gradient(ellipse at center,transparent 43%,rgba(10,16,32,.18) 100%)}
+#control .factLocal{left:calc((100vw - 100%)/-2 + 5vw);top:23%;width:min(360px,25vw)}
+#control .factBoundary{right:calc((100vw - 100%)/-2 + 5vw);top:23%;width:min(360px,25vw)}
+#control .factApproval{bottom:8%;width:min(360px,28vw)}
+#control .constellationFact strong{font-size:clamp(16px,1.1vw,19px)}
+#control .factMeta{font-size:clamp(9px,.62vw,11px)}
+@media(max-width:760px){#control .clusterField{width:100vw;margin-left:calc((100% - 100vw)/2)}#control .factLocal{left:5vw;top:11%;width:42%}#control .factBoundary{right:5vw;top:43%;width:42%}#control .factApproval{bottom:6%;width:60%}#control .constellationFact strong{font-size:14px}#control .factMeta{font-size:9px}}
+
+/* Soften the handoff from trust constellation into the field map. */
+#control.controlSection{padding-bottom:22px;background:linear-gradient(180deg,#0a1020 0%,#0a1020 70%,#080d19 100%)}
+#control .controlNotes{margin-bottom:0}
+#usecases.usecases{padding-top:62px;background:radial-gradient(ellipse at 23% 53%,rgba(27,102,148,.15),transparent 42%),linear-gradient(180deg,#080d19 0%,#0a1120 100%)}
+@media(max-width:760px){#control.controlSection{padding-bottom:18px}#usecases.usecases{padding-top:44px}}
+

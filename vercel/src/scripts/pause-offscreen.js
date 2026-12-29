@@ -1,0 +1,1 @@
+(()=>{if(!('IntersectionObserver'in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('fx-paused',!e.isIntersecting)),{rootMargin:'150px'});document.querySelectorAll('main>section').forEach(s=>io.observe(s))})()

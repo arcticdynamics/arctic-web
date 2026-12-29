@@ -1,0 +1,19 @@
+/* Fit the sign-up overlay, including the full Arctic mark, within shorter viewports. */
+.signupOverlay{overflow-y:auto;overscroll-behavior:contain}
+.signupContent{padding:16px 0 12px}
+.signupBrand{width:min(230px,25vh,70vw);margin-bottom:10px}
+.signupIntro{margin-bottom:18px;font-size:14px}
+.signupContent form{gap:12px}
+.signupContent input:not([type=checkbox]){height:54px}
+.signupSubmit{min-height:54px}
+@media(max-height:760px){
+ .signupOverlay{align-items:flex-start;padding:56px 18px 16px}
+ .signupContent{padding:0;margin:auto 0}
+ .signupBrand{width:min(178px,22vh,64vw);margin-bottom:8px}
+ .signupContent h2{font-size:clamp(28px,4.4vw,40px);margin-bottom:8px}
+ .signupIntro{margin-bottom:14px}
+ .signupContent form{gap:10px}
+ .signupContent input:not([type=checkbox]){height:48px}
+ .signupSubmit{min-height:50px}
+}
+

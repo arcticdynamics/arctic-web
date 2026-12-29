@@ -1,0 +1,48 @@
+#control .clusterField{--ctlH:clamp(560px,47.8vw,900px)}
+.ctlGlow{position:absolute;z-index:0;border-radius:50%;pointer-events:none;will-change:transform}
+.ctlGlow.g1{width:60vw;height:60vw;left:-16vw;top:6%;background:radial-gradient(closest-side,rgba(52,140,200,.2),transparent);animation:ctlGlow 22s ease-in-out infinite alternate}
+.ctlGlow.g2{width:56vw;height:56vw;right:-18vw;bottom:-8%;background:radial-gradient(closest-side,rgba(60,220,205,.13),transparent);animation:ctlGlow 28s ease-in-out -9s infinite alternate-reverse}
+@keyframes ctlGlow{0%{translate:0 0;scale:1}100%{translate:4vw -3vh;scale:1.14}}
+#control .ctlOrbit{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1px dashed rgba(116,210,230,.22);pointer-events:none;will-change:transform}
+#control .ctlOrbit.o1{width:calc(var(--ctlH)*.56);height:calc(var(--ctlH)*.56);animation:ctlSpin 60s linear infinite}
+#control .ctlOrbit.o2{width:calc(var(--ctlH)*.84);height:calc(var(--ctlH)*.84);border:1px solid rgba(116,210,230,.1);animation:ctlSpin 96s linear infinite reverse}
+#control .ctlOrbit:after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#8ff2f5;box-shadow:0 0 12px #6adfe4}
+@keyframes ctlSpin{to{rotate:360deg}}
+@media(max-width:760px){#control .clusterField{--ctlH:600px}}
+@media(min-width:761px){#control .constellationFact{padding:12px 15px;border:1px solid rgba(118,205,232,.16);border-radius:14px;background:linear-gradient(160deg,rgba(14,32,52,.55),rgba(8,16,30,.35));animation:factFloat 8s ease-in-out infinite;will-change:transform}
+#control .factBoundary{animation-delay:-2.7s}#control .factApproval{animation-delay:-5.3s}
+#control .constellationFact .factDetail{max-height:none;opacity:1;transform:none;color:#9fb4cb;font-size:12.5px;line-height:1.45}
+#control .factStar{left:-8px;top:-9px}#control .factBoundary .factStar{left:auto;right:-8px}
+#control .factApproval .factStar{top:-12px}}
+@keyframes factFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+.trustFeed{position:relative;z-index:2;width:min(860px,90vw);margin:8px auto 30px;border:1px solid rgba(118,205,232,.18);border-radius:14px;background:linear-gradient(180deg,rgba(13,26,44,.72),rgba(8,15,28,.6));overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.feedHead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(118,205,232,.12);font:700 10px ui-monospace,SFMono-Regular,monospace;letter-spacing:.14em;color:#72dce4}
+.feedHead em{margin-left:auto;font-style:normal;color:#8ff2e3}
+.feedDot{width:7px;height:7px;border-radius:50%;background:#59e6c9;box-shadow:0 0 10px #59e6c9;animation:feedPulse 1.8s ease-in-out infinite}
+@keyframes feedPulse{0%,100%{opacity:1;scale:1}50%{opacity:.45;scale:.7}}
+.feedList{list-style:none;margin:0;padding:14px 16px 16px;display:grid;gap:10px;font:500 12.5px/1.45 ui-monospace,SFMono-Regular,monospace;color:#b7c8dc;min-height:150px;align-content:start}
+.feedList li{display:flex;gap:14px;align-items:baseline;opacity:0}
+.feedList b{flex:0 0 98px;color:#72dce4;font-size:10px;letter-spacing:.12em}
+.feedList .ask{color:#eaffff}
+.feedBtns{margin-left:auto;display:flex;gap:6px}
+.feedBtns span{padding:3px 10px;border-radius:999px;border:1px solid rgba(119,228,234,.4);font-size:10.5px;color:#9ff3f0}
+.feedBar{height:2px;background:rgba(118,205,232,.1)}
+.feedBar span{display:block;height:100%;background:linear-gradient(90deg,#4fb4e8,#59e6c9);transform-origin:left;animation:feedFill 12s linear infinite}
+.feedList li:nth-child(1){animation:feedIn1 12s ease-out infinite}
+.feedList li:nth-child(2){animation:feedIn2 12s ease-out infinite}
+.feedList li:nth-child(3){animation:feedIn3 12s ease-out infinite}
+.feedList li:nth-child(4){animation:feedIn4 12s ease-out infinite}
+@keyframes feedIn1{0%{opacity:0;translate:0 8px}5%,92%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+@keyframes feedIn2{0%,20%{opacity:0;translate:0 8px}25%,92%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+@keyframes feedIn3{0%,38%{opacity:0;translate:0 8px}43%,92%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+@keyframes feedIn4{0%,56%{opacity:0;translate:0 8px}61%,92%{opacity:1;translate:0 0}100%{opacity:0;translate:0 0}}
+@keyframes feedFill{0%{transform:scaleX(0)}92%,100%{transform:scaleX(1)}}
+#control .controlNotes{margin-top:0;overflow:hidden}
+#control .controlNotes:after{content:"";position:absolute;left:0;top:-1px;width:28%;height:1px;background:linear-gradient(90deg,transparent,#6fe3ec,transparent);animation:noteSweep 6s linear infinite}
+@keyframes noteSweep{0%{translate:-100% 0}100%{translate:360% 0}}
+#control .controlNoteMark{animation:ctlTwinkle 3.4s ease-in-out infinite}
+#control .controlNote:nth-child(2) .controlNoteMark{animation-delay:-1.7s}
+@keyframes ctlTwinkle{0%,100%{opacity:.55;scale:.9}50%{opacity:1;scale:1.18}}
+@media(max-width:760px){.feedList{font-size:11px;min-height:170px}.feedList b{flex-basis:72px}.feedBtns{display:none}}
+@media(prefers-reduced-motion:reduce){.ctlGlow,.ctlOrbit,.feedDot,.feedBar span,#control .controlNotes:after,#control .controlNoteMark,#control .constellationFact{animation:none!important}.feedList li{opacity:1!important}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){#control .trustFeed,#control .controlNotes,#platform .platformText>*,#usecases .usecaseCopy>*,#early .wrap>*{animation:riseIn linear both;animation-timeline:view();animation-range:entry 0% entry 80%}@keyframes riseIn{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}}}

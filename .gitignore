@@ -36,3 +36,9 @@ node_modules/
 
 # NOT: config.sample.php ve config.local-test.sample.php dosyalari
 # yalnizca ornek/placeholder icerir, repoda kalmali.
+
+# Uretilen sayfalar: kaynak vercel/src/, "npm run build" uretir (Vercel yayinda kendisi calistirir)
+vercel/public/index.html
+vercel/public/privacy.html
+vercel/public/robots.txt
+vercel/public/sitemap.xml
