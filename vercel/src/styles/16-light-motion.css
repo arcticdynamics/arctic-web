@@ -53,8 +53,6 @@
 .flowNode[data-step="1"] .nodeLabel,.flowNode[data-step="3"] .nodeLabel{top:calc(50% - 26px)!important}
 .flowNode[data-step="0"] .nodeLabel,.flowNode[data-step="2"] .nodeLabel{top:calc(50% + 24px)!important}
 @keyframes flowRipple{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.7);opacity:0}}
-.processWindow{transition:border-color .35s}
-.processWindow,.processWindow:hover,.processWindow.windowFull{box-shadow:0 28px 92px rgba(0,0,0,.42),0 0 32px rgba(62,198,220,.16),inset 0 1px rgba(216,249,255,.18)}
 
 @media(prefers-reduced-motion:reduce){.logoAura,.logoAura.activated,.logoAura .heroLogo,#starField .logoStar{animation:none}#starField .logoStar{opacity:.4}}
 
