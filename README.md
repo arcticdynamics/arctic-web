@@ -5,7 +5,7 @@ Arctic Dynamics web sitesi (statik `index.html` + waitlist API). Aynı site iki 
 | Klasör | Ortam | Backend | Durum |
 |---|---|---|---|
 | [`php/`](php/) | Apache / cPanel hosting (`public_html`) | PHP + MySQL + SMTP | Hazır |
-| [`vercel/`](vercel/) | Vercel (tanıtım sürümü) | Node serverless + Neon Postgres, mail yok | Kod hazır, deploy bekliyor |
+| [`vercel/`](vercel/) | Vercel (tanıtım sürümü) | Node serverless + Neon Postgres, mail yok | Yayında: https://arcticdynamics.tr |
 | [`docs/`](docs/) | Dokümantasyon | - | - |
 
 Her klasör kendi başına yayınlanabilir; biri diğerine bağımlı değildir.
@@ -27,6 +27,11 @@ Tanıtım amaçlı sürümdür. Şirket/info maili olmadığı için **hiçbir e
 
 - **Yayın:** Vercel'de projeyi bu repodan içe aktarın, **Root Directory** olarak `vercel/` seçin. Marketplace'ten **Neon (Postgres)** ekleyin (`DATABASE_URL` otomatik gelir). `SALT` ve `ADMIN_TOKEN` değişkenlerini [`vercel/.env.example`](vercel/.env.example) dosyasına göre Vercel panelinden girin.
 - **Excel çıktısı:** `https://<site>/api/export` adresine `Authorization: Bearer <ADMIN_TOKEN>` başlığıyla (`?token=` desteklenmez) istek atınca `waitlist-YYYY-MM-DD.xlsx` iner. CSV için `?format=csv` ekleyin.
+- **Sayfa yapısı:** `vercel/public/` içindeki sayfalar elle düzenlenmez; `vercel/src/` kaynağından üretilir ve repoya girmez. `main`'e her push'ta Vercel sayfaları yeniden üretip yayınlar.
+  - `src/site.json`: ortak metinler (site adı, adres, iletişim e-postası, menü, form, görev akışı, senaryolar, teknik bilgiler, ekip). Burada yapılan değişiklik metnin geçtiği her yere yansır.
+  - `src/sections/`, `src/partials/`: sayfa bölümleri ve ortak parçalar (üst menü, logo, footer, formlar).
+  - `src/styles/`, `src/scripts/`: bölüm bazında CSS ve JS. CSS dosyalarının numara sırası önemlidir, sonraki öncekini ezer.
+  - Üretmek için: `cd vercel && npm run build`.
 - **Yerel geliştirme:** `cd vercel && npm install && npx vercel dev` (`.env` dosyasını `.env.example`'dan oluşturun). Birim testleri: `npm test`.
 - Tablolar ilk kayıtta otomatik oluşur, elle SQL gerekmez.
 

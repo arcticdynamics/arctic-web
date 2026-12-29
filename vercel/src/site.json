@@ -1,1 +1,156 @@
-{}
+{
+  "name": "Arctic Dynamics",
+  "shortName": "Arctic",
+  "url": "https://arcticdynamics.tr",
+  "email": "arcticdynamics.official@gmail.com",
+  "updated": "2026-12-29",
+  "title": "Arctic Dynamics — Sizin yapay zekânız. Sizin cihazınız. Sizin kurallarınız.",
+  "description": "Arctic, kendi bilgisayarınızda ve belirlediğiniz sınırlar içinde çalışan, yaptığı her değişikliği onayınıza sunan bir yapay zekâ kodlama ajanıdır.",
+  "nav": [
+    {
+      "id": "control",
+      "label": "Görünürlük"
+    },
+    {
+      "id": "platform",
+      "label": "Yapay zekâ"
+    },
+    {
+      "id": "workflow",
+      "label": "Görev akışı"
+    },
+    {
+      "id": "usecases",
+      "label": "Günlük işler"
+    }
+  ],
+  "panels": [
+    {
+      "id": "technical",
+      "label": "Teknik bilgiler"
+    },
+    {
+      "id": "team",
+      "label": "Ekip"
+    }
+  ],
+  "signup": {
+    "waitlist": {
+      "button": "Bekleme listesine katıl",
+      "title": "Erken erişime <span>katılın.</span>",
+      "intro": "Arctic’i ilk deneyenlerden olun.",
+      "submit": "Bekleme listesine katıl"
+    },
+    "tester": {
+      "button": "Test kullanıcısı ol",
+      "title": "Test kullanıcısı <span>olun.</span>",
+      "intro": "İlk sürümleri deneyin, geri bildirimlerinizle Arctic’in gelişimine katkı verin.",
+      "submit": "Test kullanıcısı başvurusu"
+    }
+  },
+  "platform": [
+    {
+      "text": "Arctic; kodunuzu ve proje bağlamınızı kendi bilgisayarınızda tutarak belirlediğiniz çalışma alanında çalışır.",
+      "detail": "Kodunuz cihazınızdan çıkmadan çalışır.",
+      "core": "LOCAL",
+      "kicker": "01 / LOCAL-FIRST SYSTEM",
+      "caption": "YOUR WORKSPACE · YOUR RULES"
+    },
+    {
+      "text": "Arctic, görev için uygun modelleri, proje bilgisini ve araçları aynı akışta bir araya getirir.",
+      "detail": "Model ve araçlar göreve göre seçilir.",
+      "core": "ROUTE",
+      "kicker": "02 / ADAPTIVE TOOL ROUTING",
+      "caption": "MODELS · CONTEXT · TOOLS"
+    },
+    {
+      "text": "Planı görün, değişiklikleri inceleyin ve kritik adımları kendi onayınızla ilerletin.",
+      "detail": "Uygulamadan önce son karar sizde.",
+      "core": "REVIEW",
+      "kicker": "03 / HUMAN CONTROL",
+      "caption": "REVIEW · APPROVE · APPLY"
+    }
+  ],
+  "workflow": [
+    {
+      "tag": "GÖREV SINIRLARI",
+      "title": "Önce neye erişebileceğini siz belirlersiniz.",
+      "description": "Hedefi, çalışma alanını ve izinleri tanımlayın. Arctic bu sınırların dışına çıkmadan ilerler.",
+      "signal": "Çalışma alanı tanımlandı"
+    },
+    {
+      "tag": "ANALİZ VE PLAN",
+      "title": "Uygulamadan önce planı birlikte gözden geçirirsiniz.",
+      "description": "Arctic kod tabanını tarar, işi küçük ve anlaşılır adımlara böler. Siz inceleyip onaylayana kadar değişiklik başlamaz.",
+      "signal": "Plan incelemeniz bekleniyor"
+    },
+    {
+      "tag": "YEREL ÇALIŞMA",
+      "title": "Görev, belirlediğiniz yerel ortamda yürütülür.",
+      "description": "Onaylı model ve araçlar seçilen dosyalarla çalışır. İşlem durumu ve kullanılan kaynaklar süreç boyunca görünür kalır.",
+      "signal": "Yerel görev yürütülüyor"
+    },
+    {
+      "tag": "TEST VE ONAY",
+      "title": "Sonucu inceler, değişikliği siz onaylarsınız.",
+      "description": "Testler ve dosya farkları karşınıza gelir. Uygulamadan önce değişikliği kabul edebilir veya yeniden düzenlenmesini isteyebilirsiniz.",
+      "signal": "Son karar sizde"
+    }
+  ],
+  "scenarios": [
+    {
+      "tab": "Hassas projeler",
+      "kicker": "01 / HASSAS PROJELER",
+      "title": "Dışarı çıkmaması gereken kodlar için.",
+      "text": "Savunma, finans ve sağlık gibi veri kuralları sıkı sektörlerde veya internete kapalı ortamlarda yerel çalışma yaklaşımını destekler."
+    },
+    {
+      "tab": "Test ve refactoring",
+      "kicker": "02 / TEST VE REFACTORING",
+      "title": "Kodu testlerle, güvenle iyileştirin.",
+      "text": "Test edilmemiş modüllere test yazın, mevcut davranışı koruyarak kodu yeniden düzenleyin ve değişiklikleri inceleyerek ilerleyin."
+    },
+    {
+      "tab": "Açık ekosistem",
+      "kicker": "03 / AÇIK EKOSİSTEM",
+      "title": "Bildiğiniz araçlar yerinde kalsın.",
+      "text": "Arctic, geliştiricilerin kullandığı modeller, araçlar ve iş akışlarıyla birlikte çalışacak şekilde tasarlanıyor."
+    }
+  ],
+  "technical": [
+    {
+      "title": "Yerel çalışma",
+      "text": "Arctic’in ilk kullanım alanı, geliştiricinin kendi bilgisayarında çalışan bir masaüstü deneyimidir. Proje bağlamı ve görev akışı yerel ortamı temel alır."
+    },
+    {
+      "title": "İzinler ve sınırlar",
+      "text": "Geliştirici görev kapsamını, erişilebilecek dosyaları ve kullanılabilecek araçları tanımlar. Ajan bu sınırlar içinde hareket eder."
+    },
+    {
+      "title": "Modeller ve araçlar",
+      "text": "Arctic tek bir modele bağlı olmayan bir yapı hedefler. Göreve uygun model ve araç seçimi, kullanıcının yapılandırdığı çalışma ortamına göre yapılır."
+    },
+    {
+      "title": "Test ve inceleme",
+      "text": "Plan, değişiklikler ve test sonuçları görünür adımlarla sunulur. Kritik eylemler için kullanıcı incelemesi ve onayı akışın parçasıdır."
+    }
+  ],
+  "team": [
+    {
+      "name": "Safa Kelkit",
+      "role": "Bilgisayar Mühendisi · Kurucu Ortak & CEO"
+    },
+    {
+      "name": "Zeynep Birsin Tokman",
+      "role": "Endüstriyel Tasarımcı · Kurucu Ortak"
+    },
+    {
+      "name": "Muammer Sönmez",
+      "role": "Bilgisayar Mühendisi · Kurucu Ortak"
+    },
+    {
+      "name": "İlayda Gül Dağdelen",
+      "role": "Bilgisayar Mühendisi · Kurucu Ortak"
+    }
+  ]
+}
